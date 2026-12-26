@@ -1,0 +1,30 @@
+# docker compose run --rm build     builds dist/konklave-<version>.apk
+# docker compose run --rm verify    builds twice from scratch and compares the files
+# docker compose run --rm test      unit tests and lint
+# docker compose run --rm pin       writes the checksums again, after changing dependencies
+x-builder: &builder
+  build:
+    context: .
+    dockerfile: docker/Dockerfile
+  image: konklave-app-builder
+  network_mode: bridge
+  volumes:
+    - .:/project
+    - gradle:/gradle
+
+services:
+  build:
+    <<: *builder
+    command: build
+  verify:
+    <<: *builder
+    command: verify
+  test:
+    <<: *builder
+    command: test
+  pin:
+    <<: *builder
+    command: pin
+
+volumes:
+  gradle:
