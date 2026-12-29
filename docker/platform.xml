@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- What the SDK manager would write. Without it, the build does not recognize platforms with a minor version. -->
+<repo:repository xmlns:repo="http://schemas.android.com/repository/android/common/02" xmlns:sdk="http://schemas.android.com/sdk/android/repo/repository2/04">
+  <localPackage path="platforms;android-37.2" obsolete="false">
+    <type-details xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="sdk:platformDetailsType">
+      <api-level>37.2</api-level>
+      <codename></codename>
+      <extension-level>24</extension-level>
+      <base-extension>true</base-extension>
+      <layoutlib api="15" />
+    </type-details>
+    <revision><major>2</major></revision>
+    <display-name>Android SDK Platform 37.2</display-name>
+  </localPackage>
+</repo:repository>
